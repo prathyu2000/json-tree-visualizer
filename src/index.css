@@ -1,0 +1,107 @@
+:root {
+  --bg: #f7f7fb;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --object: #6d28d9;
+  --array: #059669;
+  --primitive: #f97316;
+  --highlight: #ef4444;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --panel: #071026;
+  --text: #e6eef8;
+  --muted: #9aa8bb;
+}
+
+html, body, #root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+.app {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  height: 100vh;
+  gap: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.panel {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  overflow: auto;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+textarea.json-input {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #e6e9ef;
+  font-family: monospace;
+  font-size: 13px;
+}
+.controls {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+button {
+  background:#111827;
+  color:white;
+  border: none;
+  padding: 8px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #e6e9ef;
+}
+.small {
+  padding:6px 8px;
+  font-size: 13px;
+}
+.search-row {display:flex; gap:8px; align-items:center;}
+.message { color:var(--muted); font-size:13px; margin-top:6px; }
+.right {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.footer-controls { display:flex; gap:8px; align-items:center; }
+.reactflow-wrapper { height: calc(100vh - 60px); border-radius:10px; overflow:hidden; background: linear-gradient(180deg,#fff,#fafafa); }
+.node-card {
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:13px;
+  color:white;
+}
+.node-object { background: linear-gradient(90deg,var(--object),#7c3aed); }
+.node-array { background: linear-gradient(90deg,var(--array),#10b981); }
+.node-prim { background: linear-gradient(90deg,var(--primitive),#fb923c); }
+.node-highlight { box-shadow: 0 0 0 4px rgba(239,68,68,0.12); transform: scale(1.03); }
+.path { font-family: monospace; font-size:12px; color:var(--muted); margin-top:6px; }
